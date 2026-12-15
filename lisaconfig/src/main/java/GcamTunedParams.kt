@@ -34,13 +34,15 @@ object GcamTunedParams {
     const val blackPoint = 0.25f
 
     /**
-     * Google-AWB user-background model means extracted from 134 `gawb_*`
-     * keys (reference only — HAL auto-AWB stays authoritative in our app).
+     * Google-AWB user-background model means: two-config averages of BSG 9.6
+     * (134 `gawb_*` keys) and amixgraphy MGC 9.1 v15 (independent lisa tuner,
+     * near-identical values — see re-camera-app/docs/gcam-lisa-analysis.md).
+     * Reference only — HAL auto-AWB stays authoritative in our app.
      */
-    const val awbBgMeanA = 0.678f
-    const val awbBgMeanB = 0.759f
-    const val awbBgMeanC = 0.389f
-    const val awbBgMeanD = 0.470f
+    const val awbBgMeanA = 0.682f
+    const val awbBgMeanB = 0.764f
+    const val awbBgMeanC = 0.365f
+    const val awbBgMeanD = 0.459f
 
     /** GW3 config: `pref_camera_raw_output_option_available_key = 1`. */
     const val rawCaptureAvailable = true
@@ -54,4 +56,14 @@ object GcamTunedParams {
     const val slowMoSessionId60 = 32772
     const val slowMoSessionId120 = 61448
     const val slowMoSessionId240 = 32888
+
+    /**
+     * Amixgraphy MGC 9.1 v15 session table (main lens): base video/timelapse
+     * session 61444 (24/30fps/autofps/timelapse), 60fps = 61448 (BSG GW3
+     * lists 32772 instead — mod-dependent tables, both recorded), and an
+     * HDR10 session 61448 (independent evidence HDR10 is vendor-session).
+     */
+    const val sessionIdBaseVideo = 61444
+    const val sessionId60Amix = 61448
+    const val sessionIdHdr10 = 61448
 }

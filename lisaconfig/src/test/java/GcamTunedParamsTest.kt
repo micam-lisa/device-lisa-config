@@ -27,9 +27,12 @@ class GcamTunedParamsTest {
 
     @Test
     fun awbMeansWithinExtractedRanges() {
+        // Two-config (BSG 9.6 + amixgraphy 9.1) averages; ranges span both tuners.
         assertTrue(GcamTunedParams.awbBgMeanA in 0.63f..0.73f)
         assertTrue(GcamTunedParams.awbBgMeanB in 0.66f..0.82f)
-        assertTrue(GcamTunedParams.awbBgMeanC in 0.37f..0.40f)
+        assertTrue(GcamTunedParams.awbBgMeanC in 0.34f..0.40f)
         assertTrue(GcamTunedParams.awbBgMeanD in 0.44f..0.50f)
+        assertEquals(61444, GcamTunedParams.sessionIdBaseVideo)
+        assertEquals(61448, GcamTunedParams.sessionIdHdr10)
     }
 }
