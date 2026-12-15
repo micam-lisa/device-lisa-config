@@ -37,8 +37,10 @@ object LisaCameraConfig {
     ): LensRole {
         if (!facingBack) return LensRole.FRONT
         val f = focalLengthsMm.minOrNull() ?: return LensRole.UNKNOWN
-        // Macro modules focus very close: LENS_INFO_MINIMUM_FOCUS_DISTANCE >= ~8 diopters.
-        if (minFocusDistanceM >= 8f) return LensRole.MACRO
+        // Macro modules focus very close: LENS_INFO_MINIMUM_FOCUS_DISTANCE
+        // >= ~20 diopters (5 cm). Wide modules sit at ~10 (10 cm) on lisa —
+        // an 8.0 threshold misclassified the main camera as MACRO.
+        if (minFocusDistanceM >= 20f) return LensRole.MACRO
         return when {
             f <= 2.8f -> LensRole.ULTRAWIDE
             f >= 3.5f -> LensRole.WIDE
